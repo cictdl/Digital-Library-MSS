@@ -2229,6 +2229,22 @@
  },
  "changelog": [
   {
+   "date": "2026-10-13",
+   "langs": [
+    "en"
+   ],
+   "ta": "குறள் 30: ஆங்கில மொழிபெயர்ப்பின் இரண்டாம் வரியில் இருந்த 'vitue's' என்ற எழுத்துப்பிழை 'virtue's' எனத் திருத்தப்பட்டது; தேடல் அட்டவணை, குறுக்கெழுத்துக் குறிப்பு, குறள் பாலம் ஆகியவற்றிலும்.",
+   "en": "Kural 30: a typing slip in the second line of the English translation, 'vitue's', now reads 'virtue's'; also in the search index, the crossword clue and Kural Bridge."
+  },
+  {
+   "date": "2026-09-24",
+   "langs": [
+    "ta"
+   ],
+   "ta": "குறள் 599: இரண்டாம் அடியில் 'வெருஉம்' என்ற சொல் பழைய எழுத்துரு மாற்றத்தால் சிதைந்து (ஒதுக்கப்படாத குறியீடு U+0BA6) இருந்தது; மூலம், இலக்கணக் குறிப்பு, தேடல் அட்டவணை, குறுக்கெழுத்துக் குறிப்பு ஆகியவற்றில் திருத்தப்பட்டது.",
+   "en": "Kural 599: the word 'வெருஉம்' in the second line was corrupted by a legacy-font conversion (an unassigned code point, U+0BA6); repaired in the text, the grammar layer, the search index and the crossword clue."
+  },
+  {
    "date": "2026-09-09",
    "langs": [
     "mai",
@@ -2250,14 +2266,6 @@
    ],
    "ta": "மலையாள மொழிபெயர்ப்பு: பழைய எழுத்துரு மாற்றத்தால் ஏற்பட்ட ஐந்து வகைத் தவறான குறியீடுகள் (அனுஸ்வாரம், சில்லு ர் உள்ளிட்டவை) 1,330 குறள்களிலும் மூலத்திலேயே திருத்தப்பட்டன.",
    "en": "Malayalam translation: five classes of wrong code points left by a legacy-font conversion (the anusvara, the chillu r and three rarer signs) corrected at the source across all 1,330 couplets."
-  },
-  {
-   "date": "2026-09-24",
-   "langs": [
-    "ta"
-   ],
-   "ta": "குறள் 599: இரண்டாம் அடியில் 'வெருஉம்' என்ற சொல் பழைய எழுத்துரு மாற்றத்தால் சிதைந்து (ஒதுக்கப்படாத குறியீடு U+0BA6) இருந்தது; மூலம், இலக்கணக் குறிப்பு, தேடல் அட்டவணை, குறுக்கெழுத்துக் குறிப்பு ஆகியவற்றில் திருத்தப்பட்டது.",
-   "en": "Kural 599: the word 'வெருஉம்' in the second line was corrupted by a legacy-font conversion (an unassigned code point, U+0BA6); repaired in the text, the grammar layer, the search index and the crossword clue."
   }
  ]
 }

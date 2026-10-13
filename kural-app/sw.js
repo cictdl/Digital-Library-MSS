@@ -19,8 +19,9 @@ self.addEventListener('install', e => {
 // Generated data is cache-first under stable URLs, so a data repair that keeps the file names
 // (the Malayalam fix of 7 Sep 2026) has to evict the stale copies once. Bump DATA_REV whenever
 // data/ files change in place, and keep STALE_DATA pointing at the paths that changed.
-const DATA_REV = '2026-09-24-kural-599';
-const STALE_DATA = new RegExp('^' + new URL('./data/', self.registration.scope).pathname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(ch/|gr/|ex\\.json$|occasions\\.json$|search/(ml|mai|kok|sat|ta)\\.json$|meta\\.json$)');   // anchored: the crossword's kattam/data/meta.json is not ours
+const DATA_REV = '2026-10-13-kural-30-en';
+// anchored: the crossword's kattam/data/meta.json is not ours; its two puzzle banks are evicted too when a clue changes (Kural 30, 13 Oct 2026)
+const STALE_DATA = new RegExp('^' + new URL('./', self.registration.scope).pathname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(data/(ch/|gr/|ex\\.json$|occasions\\.json$|search/(ml|mai|kok|sat|ta|en)\\.json$|meta\\.json$)|kattam/data/(mini|weekly)\\.json$)');
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('kural-shell-') && k !== SHELL) await caches.delete(k);
