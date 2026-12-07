@@ -5648,8 +5648,8 @@ footer {
     <span class="t-ta">சுவடி <em>OCR பொறி</em></span>
   </h2>
   <p class="section-desc">
-    <span class="t-en">Upload a photo of a palm-leaf manuscript or old print text. A transformer-based pipeline (<strong>HTR-VT + TrOCR</strong>) recognises Tamil characters with up to <strong>50% lower character error rate</strong> than legacy engines, then links recognised passages to lexicon entries automatically. Fine-tuned on CICT's six critical editions as ground-truth.</span>
-    <span class="t-ta">ஓலைச் சுவடி அல்லது பழைய அச்சுப் படத்தைப் பதிவேற்றுங்கள். மாற்றி அடிப்படையிலான பொறி (<strong>HTR-VT + TrOCR</strong>) தமிழ் எழுத்துக்களை <strong>50% குறைவான பிழை விகிதத்துடன்</strong> அடையாளம் காண்கிறது, பின்னர் சொற்களை அகராதியுடன் தானாக இணைக்கிறது. CICT-ன் ஆறு செம்பதிப்புகளில் பயிற்சி பெற்றது.</span>
+    <span class="t-en">Upload a photo of a palm-leaf manuscript or old print text. A transformer-based pipeline (<strong>HTR-VT + TrOCR</strong>), now in development, is being built to recognise Tamil characters and link recognised passages to lexicon entries automatically. It is being trained on CICT's Tirukkural palm-leaf ground truth: <strong>1,329 verified line transcriptions across all 133 chapters</strong>.</span>
+    <span class="t-ta">ஓலைச் சுவடி அல்லது பழைய அச்சுப் படத்தைப் பதிவேற்றுங்கள். தமிழ் எழுத்துக்களை அடையாளம் கண்டு, சொற்களை அகராதியுடன் தானாக இணைக்கும் மாற்றி அடிப்படையிலான பொறி (<strong>HTR-VT + TrOCR</strong>) உருவாக்கத்தில் உள்ளது. CICT-ன் திருக்குறள் ஓலைச் சுவடி மெய்ப்படிவுத் தொகுப்பில் — <strong>133 அதிகாரங்களின் 1,329 சரிபார்க்கப்பட்ட வரிப் படியெடுப்புகளில்</strong> — இது பயிற்சி பெற்று வருகிறது.</span>
   </p>
 
   <div class="ocr-grid">
@@ -5708,7 +5708,7 @@ footer {
             <span class="t-en">⟁ Vision Transformer Pipeline</span>
             <span class="t-ta">⟁ விஷன் மாற்றி பொறி</span>
           </div>
-          <div class="engine-card-cer">CER ↓ 50%</div>
+          <div class="engine-card-cer">In development</div>
         </div>
 
         <!-- Pipeline Flow -->
@@ -5742,24 +5742,24 @@ footer {
         <!-- Benchmark -->
         <div class="engine-benchmark">
           <div class="bench-stat">
+            <div class="bench-stat-label">Ground-Truth Lines</div>
+            <div class="bench-stat-value">1,329</div>
+            <div class="bench-stat-delta">133 chapters · 1,330 kurals</div>
+          </div>
+          <div class="bench-stat">
+            <div class="bench-stat-label">Train · Val · Test</div>
+            <div class="bench-stat-value" style="font-size:0.95rem">1,069 / 130 / 130</div>
+            <div class="bench-stat-delta">split by chapter</div>
+          </div>
+          <div class="bench-stat">
             <div class="bench-stat-label">Char. Error Rate</div>
-            <div class="bench-stat-value">1.60</div>
-            <div class="bench-stat-delta">↓ vs Tesseract 3.20</div>
-          </div>
-          <div class="bench-stat">
-            <div class="bench-stat-label">Training Lines</div>
-            <div class="bench-stat-value">4,037</div>
-            <div class="bench-stat-delta">6 editions · 41 texts</div>
-          </div>
-          <div class="bench-stat">
-            <div class="bench-stat-label">Architecture</div>
-            <div class="bench-stat-value" style="font-size:0.95rem">ViT + SAM</div>
-            <div class="bench-stat-delta">span-mask regularised</div>
+            <div class="bench-stat-value">—</div>
+            <div class="bench-stat-delta">benchmark in progress</div>
           </div>
         </div>
 
         <div class="engine-paper-ref">
-          <strong>Based on:</strong> Li et al., <em>HTR-VT: Handwritten Text Recognition with Vision Transformer</em>, Pattern Recognition 158:110967 (2025) · Li et al., <em>TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models</em> (AAAI 2023). Fine-tuned on CICT's six Classical Tamil critical editions as ground-truth witness data.
+          <strong>Based on:</strong> Li et al., <em>HTR-VT: Handwritten Text Recognition with Vision Transformer</em>, Pattern Recognition 158:110967 (2025) · Li et al., <em>TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models</em> (AAAI 2023). Being trained on CICT's Tirukkural palm-leaf ground-truth corpus (133 chapters, 1,329 verified line transcriptions, split by chapter so no leaf appears in both training and test). Character error rates will be published here once the held-out test benchmark is complete.
         </div>
       </div>
     </div>
