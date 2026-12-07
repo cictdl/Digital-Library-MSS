@@ -5335,6 +5335,13 @@ nav { box-shadow: var(--shadow-sm); }
 .ref-text-header > * { min-width: 0; }
 .ref-text-byline span { flex-wrap: wrap; max-width: 100%; min-width: 0; }
 
+/* Sticky header + nav: the nav docks directly under the header instead of
+   sliding over it. --header-h is the header's measured height (set by the
+   script after </nav>); scroll-padding keeps anchor targets clear of both. */
+:root { --header-h: 96px; --nav-h: 60px; }
+nav { top: var(--header-h); z-index: 99; }
+html { scroll-padding-top: calc(var(--header-h) + var(--nav-h) + 12px); }
+
 /* Small screens: compact header, comfortable gutters */
 @media (max-width: 760px) {
   .goi-strip { padding: 6px 1rem; }
@@ -5348,6 +5355,10 @@ nav { box-shadow: var(--shadow-sm); }
   .ref-text-header { grid-template-columns: 48px minmax(0, 1fr); gap: 0.85rem; }
   .ref-text-glyph { width: 48px; height: 48px; }
   .tl-track { margin-inline: 32px; }
+  /* phones: the tall identity header scrolls away; only the nav stays docked */
+  .main-header { position: relative; }
+  nav { top: 0; }
+  html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5532,6 +5543,18 @@ nav { box-shadow: var(--shadow-sm); }
     <span class="t-ta">OCR சோதி ↗</span>
   </button>
 </nav>
+<script>
+/* Keep the nav docked under the sticky header: publish the header's live
+   height (it changes as web fonts load and as the window narrows). */
+(function () {
+  var h = document.querySelector('.main-header');
+  if (!h) return;
+  function setH() { document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px'); }
+  setH();
+  if ('ResizeObserver' in window) new ResizeObserver(setH).observe(h);
+  else window.addEventListener('resize', setH);
+})();
+</script>
 
 <main id="main-content">
 
@@ -8543,7 +8566,7 @@ Object.entries(lexiconData).forEach(([tamilWord, data]) => {
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
-    const offset = 120;
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 120;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top, behavior: 'smooth' });
   }
