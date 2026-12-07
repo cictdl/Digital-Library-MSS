@@ -14334,10 +14334,11 @@ function initGeoMap() {
     attributionControl: true,
   });
 
-  // CartoDB Voyager tiles — Google-Maps-like appearance, no API key needed
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-    subdomains: 'abcd',
+  // OpenStreetMap standard tiles — keyless. (CARTO basemaps began requiring
+  // an API key in 2026 and now serve an "API KEY REQUIRED" placeholder.)
+  // OSM tile usage policy: keep the attribution visible.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
   }).addTo(geoMap);
 
